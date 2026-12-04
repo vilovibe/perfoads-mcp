@@ -4,7 +4,7 @@
 
 Please report security issues privately. Do not open a public issue.
 
-**Private disclosure address: contact@perfoads.com**
+**Private disclosure address: contact@perfoads.ai**
 
 Include what you found, how to reproduce it, the version (`perfoads-mcp --version`), and the impact. We will acknowledge your report and keep you updated until it is fixed. Please give us reasonable time to fix it before disclosing.
 

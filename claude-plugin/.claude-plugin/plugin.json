@@ -5,8 +5,8 @@
   "description": "PerfoAds MCP: let Claude check your Google Ads accounts (168 checks) and change them only after you approve, within spend limits, with undo. Self-hosted; works with Google Ads.",
   "author": {
     "name": "PerfoAds (Paweł Wilk)",
-    "email": "contact@perfoads.com",
-    "url": "https://perfoads.com/?utm_source=claude-directory"
+    "email": "contact@perfoads.ai",
+    "url": "https://perfoads.ai/mcp?utm_source=claude-directory"
   },
   "homepage": "https://github.com/vilovibe/perfoads-mcp#readme",
   "repository": "https://github.com/vilovibe/perfoads-mcp",
@@ -14,8 +14,8 @@
   "keywords": ["google-ads", "ppc", "advertising", "audit", "mcp", "self-hosted"],
   "documentationUrl": "https://github.com/vilovibe/perfoads-mcp#readme",
   "supportUrl": "https://github.com/vilovibe/perfoads-mcp/issues",
-  "privacyPolicyUrl": "https://perfoads.com/privacypolicy",
-  "termsOfServiceUrl": "https://perfoads.com/termsofservice",
+  "privacyPolicyUrl": "https://perfoads.ai/privacypolicy",
+  "termsOfServiceUrl": "https://perfoads.ai/termsofservice",
   "mcpServers": {
     "perfoads-mcp": {
       "command": "npx",

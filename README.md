@@ -10,7 +10,7 @@ Package and CLI: `perfoads-mcp`. License: Apache-2.0. Status: early alpha. On np
 
 ## Work with Paweł
 
-The checks say what is wrong: the evidence, how serious it is and the real spend behind it. They do not say how to fix it. Want fixes, not just findings? PerfoAds adds fix plans; Paweł Wilk offers a free 1-hour call - perfoads.com
+The checks say what is wrong: the evidence, how serious it is and the real spend behind it. They do not say how to fix it. Want fixes, not just findings? PerfoAds adds fix plans; Paweł Wilk offers a free 1-hour call - perfoads.ai
 
 ## The safety promise
 
@@ -166,11 +166,11 @@ Use `npx perfoads-mcp@<version> <command>` (or the command `init` printed) if it
 
 ## Privacy Policy
 
-PerfoAds MCP runs on your computer. Your Google Ads data goes only between your computer and Google; nothing is sent to PerfoAds, and there is no telemetry. What is stored locally, for how long, and how to delete it: [What is stored, and how to delete it](#what-is-stored-and-how-to-delete-it). Full policy: https://perfoads.com/privacypolicy
+PerfoAds MCP runs on your computer. Your Google Ads data goes only between your computer and Google; nothing is sent to PerfoAds, and there is no telemetry. What is stored locally, for how long, and how to delete it: [What is stored, and how to delete it](#what-is-stored-and-how-to-delete-it). Full policy: https://perfoads.ai/privacypolicy
 
-Terms of service: https://perfoads.com/termsofservice (the PerfoAds MCP section: free, as is, no warranty, Apache-2.0, your own Google account and costs, you approve every change).
+Terms of service: https://perfoads.ai/termsofservice (the PerfoAds MCP section: free, as is, no warranty, Apache-2.0, your own Google account and costs, you approve every change).
 
-Contact: contact@perfoads.com for privacy and security questions (security reports: see [SECURITY.md](SECURITY.md)). Bugs and support: https://github.com/vilovibe/perfoads-mcp/issues
+Contact: contact@perfoads.ai for privacy and security questions (security reports: see [SECURITY.md](SECURITY.md)). Bugs and support: https://github.com/vilovibe/perfoads-mcp/issues
 
 ## Docs
 

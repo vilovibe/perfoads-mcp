@@ -9,8 +9,8 @@ Names (see [NAMING.md](NAMING.md)): npm `perfoads-mcp` (CLI) and `@perfoads/*` (
 - **Pick the registry namespace for good.** `com.perfoads/mcp` (DNS proof on perfoads.com, section 3) or the fallback `io.github.vilovibe/perfoads-mcp` (GitHub login, section 3b). The name is permanent, and `mcpName` is inside the published npm `package.json`: switching later needs a new npm version.
 - **npm:** create the free npm organization `perfoads` (for `@perfoads/*`), and make sure `perfoads-mcp` is still free (`npm view perfoads-mcp` gives E404). Then, on npmjs.com, add a trusted publisher to every package (this repository, workflow `release.yml`); see the comment at the top of `.github/workflows/release.yml`.
 - **Repository public.** `release.yml` refuses to publish from a private repository.
-- **Privacy page.** The PerfoAds MCP section is live on https://perfoads.com/privacypolicy (the `.mcpb`, the Claude plugin and the README link there).
-- **Contact.** Support, security and privacy contact is contact@perfoads.com: `SECURITY.md`, the Claude plugin and marketplace (`author.email`, `owner.email`), the `.mcpb` manifest (`author.email`) and the READMEs. Keep that mailbox monitored; bugs go to GitHub issues.
+- **Privacy page.** The PerfoAds MCP section is live on https://perfoads.ai/privacypolicy (the `.mcpb`, the Claude plugin and the README link there).
+- **Contact.** Support, security and privacy contact is contact@perfoads.ai: `SECURITY.md`, the Claude plugin and marketplace (`author.email`, `owner.email`), the `.mcpb` manifest (`author.email`) and the READMEs. Keep that mailbox monitored; bugs go to GitHub issues.
 - **Plugin icon.** `claude-plugin/.claude-plugin/icon.png` (1024 px, also packed into the `.mcpb`) is in place before the plugin is first saved in Claude's developer portal: the portal takes the icon only once.
 
 ## 1. Bump the version everywhere
@@ -54,7 +54,7 @@ Check: https://registry.modelcontextprotocol.io/v0.1/servers?search=com.perfoads
 
 Each version can be published once and never changed; a fix is a new version. To hide a version: `mcp-publisher status` (marks it deleted; metadata is never removed).
 
-`websiteUrl` in `server.json` points to the PerfoAds home page; switch it to `https://perfoads.com/mcp?utm_source=mcp-registry` once that page exists.
+`websiteUrl` in `server.json` points to https://perfoads.ai/mcp?utm_source=mcp-registry (switched from perfoads.com on 3 Dec 2026). The registry namespace stays `com.perfoads/mcp`: it is a name proven by the DNS record on perfoads.com, not a link.
 
 ### 3b. Fallback: `io.github.vilovibe/perfoads-mcp`
 

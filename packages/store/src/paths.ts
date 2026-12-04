@@ -16,7 +16,7 @@ export const PRODUCT_NAME = "PerfoAds MCP";
  * approval page footer. Never in server instructions, tool descriptions or tool replies.
  */
 export const WORK_WITH_NOTE =
-  "Want fixes, not just findings? PerfoAds adds fix plans; Paweł Wilk offers a free 1-hour call - perfoads.com";
+  "Want fixes, not just findings? PerfoAds adds fix plans; Paweł Wilk offers a free 1-hour call - perfoads.ai";
 
 /** Settings folder name. Never rename without a migration (saved sign-ins live there). */
 export const APP_DIR_NAME = "perfoads-mcp";

@@ -34,18 +34,18 @@ Claude proposes a change; nothing is applied until you approve it with the code 
 
 ## Privacy Policy
 
-Everything runs on your computer. Your Google Ads data moves only between your computer and Google; PerfoAds never receives it. Stored locally: your encrypted sign-in, the accounts list, proposed and applied changes, an audit log (kept 180 days by default) and account snapshots (kept 24 hours). Delete it all with `npx perfoads-mcp@0.2.0-alpha.2 reset` and by deleting the settings folder. Full policy: https://perfoads.com/privacypolicy
+Everything runs on your computer. Your Google Ads data moves only between your computer and Google; PerfoAds never receives it. Stored locally: your encrypted sign-in, the accounts list, proposed and applied changes, an audit log (kept 180 days by default) and account snapshots (kept 24 hours). Delete it all with `npx perfoads-mcp@0.2.0-alpha.2 reset` and by deleting the settings folder. Full policy: https://perfoads.ai/privacypolicy
 
-Terms of service: https://perfoads.com/termsofservice
+Terms of service: https://perfoads.ai/termsofservice
 
 ## Support
 
 Questions and bugs: https://github.com/vilovibe/perfoads-mcp/issues
 
-Privacy and security contact: contact@perfoads.com
+Privacy and security contact: contact@perfoads.ai
 
 ## Licence
 
 Apache-2.0 (see LICENSE).
 
-Built by PerfoAds. Want a second pair of eyes on your account? Paweł Wilk offers a free 1-hour call: https://perfoads.com
+Built by PerfoAds. Want a second pair of eyes on your account? Paweł Wilk offers a free 1-hour call: https://perfoads.ai

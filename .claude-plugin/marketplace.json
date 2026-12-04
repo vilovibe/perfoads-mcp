@@ -3,8 +3,8 @@
   "description": "PerfoAds MCP for Claude Code: Google Ads account checks and approved changes, self-hosted.",
   "owner": {
     "name": "PerfoAds (Paweł Wilk)",
-    "email": "contact@perfoads.com",
-    "url": "https://perfoads.com"
+    "email": "contact@perfoads.ai",
+    "url": "https://perfoads.ai"
   },
   "plugins": [
     {

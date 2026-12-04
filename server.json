@@ -3,7 +3,7 @@
   "name": "com.perfoads/mcp",
   "title": "PerfoAds MCP",
   "description": "Checks your Google Ads accounts (168 checks) and changes them only after you approve. Self-hosted.",
-  "websiteUrl": "https://perfoads.com/?utm_source=mcp-registry",
+  "websiteUrl": "https://perfoads.ai/mcp?utm_source=mcp-registry",
   "repository": {
     "url": "https://github.com/vilovibe/perfoads-mcp",
     "source": "github"
@@ -40,8 +40,8 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "privacyPolicyUrl": "https://perfoads.com/privacypolicy",
-      "termsOfServiceUrl": "https://perfoads.com/termsofservice"
+      "privacyPolicyUrl": "https://perfoads.ai/privacypolicy",
+      "termsOfServiceUrl": "https://perfoads.ai/termsofservice"
     }
   }
 }

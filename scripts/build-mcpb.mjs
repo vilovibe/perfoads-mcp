@@ -217,15 +217,15 @@ const manifest = {
     "Changes are off until your policy file allows them, and each one needs your approval on a local page outside the chat. Full guide: " +
       `${REPO}#readme`,
     "",
-    "Privacy policy: https://perfoads.com/privacypolicy. Terms of service: https://perfoads.com/termsofservice.",
+    "Privacy policy: https://perfoads.ai/privacypolicy. Terms of service: https://perfoads.ai/termsofservice.",
   ].join("\n"),
-  author: { name: "Paweł Wilk", email: "contact@perfoads.com", url: REPO },
+  author: { name: "Paweł Wilk", email: "contact@perfoads.ai", url: REPO },
   repository: { type: "git", url: `${REPO}.git` },
   homepage: REPO,
   documentation: `${REPO}#readme`,
   support: `${REPO}/issues`,
   license: "Apache-2.0",
-  privacy_policies: ["https://perfoads.com/privacypolicy"],
+  privacy_policies: ["https://perfoads.ai/privacypolicy"],
   keywords: ["google-ads", "mcp", "ppc", "advertising", "audit", "self-hosted"],
   server: {
     type: "node",
