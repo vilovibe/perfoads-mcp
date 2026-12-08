@@ -2,6 +2,15 @@
 
 All notable changes to this project. Versions follow semver; all packages are released together.
 
+## 0.2.0-alpha.3 (2026-12-08)
+
+0.2.0-alpha.3: links point to perfoads.ai; free-call offer removed.
+
+### Changed
+
+- **Links point to perfoads.ai.** Website, privacy policy, terms and contact links moved from perfoads.com to perfoads.ai. The registry name `com.perfoads/mcp` stays.
+- **Free-call offer removed.** The CLI help, the approval page and the READMEs now say: "Want fixes, not just findings? The PerfoAds app adds fix plans and daily alerts: perfoads.ai".
+
 ## 0.2.0-alpha.2 (2026-11-10)
 
 168 checks.
