@@ -1,8 +1,8 @@
 {
   "name": "perfoads-mcp",
-  "version": "0.2.0-alpha.3",
+  "version": "0.2.0-alpha.4",
   "mcpName": "com.perfoads/mcp",
-  "description": "PerfoAds MCP: a self-hosted MCP server that works with Google Ads. Reads accounts, runs 100+ account checks, and changes things only with human approval and policy limits. Not a Google product.",
+  "description": "PerfoAds MCP: a free, self-hosted Google Ads MCP server. AI agent for Google Ads: reads accounts, runs 168 account checks, and nothing changes until you approve. Not a Google product.",
   "keywords": [
     "google-ads",
     "mcp",

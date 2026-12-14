@@ -208,7 +208,7 @@ const manifest = {
   version: SERVER_VERSION,
   icon: "icon.png",
   description:
-    "Self-hosted MCP server that works with Google Ads: read, run 100+ account checks, and change things only with your approval and within your policy limits. Not a Google product.",
+    "Self-hosted MCP server that works with Google Ads: read, run 168 account checks, and change things only with your approval and within your policy limits. Not a Google product.",
   long_description: [
     `${PRODUCT_NAME} works with the Google Ads API through your own Google Cloud project and sign-in. Nothing goes through a shared service.`,
     "",

@@ -2,6 +2,14 @@
 
 All notable changes to this project. Versions follow semver; all packages are released together.
 
+## 0.2.0-alpha.4 (2026-12-14)
+
+0.2.0-alpha.4: package description and README match the site (168 checks). No code changes.
+
+### Changed
+
+- **npm text matches the site.** The `perfoads-mcp` package description and README now say 168 checks instead of "100+". The desktop extension (MCPB) description says the same.
+
 ## 0.2.0-alpha.3 (2026-12-08)
 
 0.2.0-alpha.3: links point to perfoads.ai; free-call offer removed.
