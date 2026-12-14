@@ -2,6 +2,8 @@
 
 # PerfoAds MCP
 
+[![MCP Badge](https://lobehub.com/badge/mcp/vilovibe-perfoads-mcp)](https://lobehub.com/mcp/vilovibe-perfoads-mcp)
+
 A self-hosted MCP server that works with Google Ads. It lets an AI assistant (Claude Desktop, Claude Code, Cursor and other MCP apps) **read** your Google Ads accounts, run **168 deterministic account checks**, and **change things only with your approval and within limits you set** in a policy file.
 
 PerfoAds MCP works with Google Ads. It is not made, endorsed or supported by Google (not a Google product). It works with the Google Ads API through **your own** Google Cloud project and your own sign-in; nothing goes through anyone else's servers.
