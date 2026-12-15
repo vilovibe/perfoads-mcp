@@ -13,25 +13,60 @@ const CONTROL = /[\u0000-\u001f\u007f-\u009f]/;
 /** Bidi controls, zero-width characters, the BOM and soft hyphen. */
 const INVISIBLE = /[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\u2066-\u2069\ufeff]/;
 const EMOJI = /\p{Extended_Pictographic}/u;
+/**
+ * (C), (R) and TM count as "pictographic" in Unicode, but as plain text they are ordinary
+ * trademark signs, fine in ad text. Only their emoji form (followed by U+FE0F) is emoji.
+ */
+const TRADEMARK = /[\u00a9\u00ae\u2122](?!\ufe0f)/g;
 
 /** Google counts these as 2 characters in ad text (East Asian wide / full width). */
 const WIDE =
   /[\u1100-\u115f\u2e80-\u303e\u3041-\u33ff\u3400-\u4dbf\u4e00-\u9fff\ua000-\ua4cf\uac00-\ud7a3\uf900-\ufaff\ufe30-\ufe4f\uff00-\uff60\uffe0-\uffe6]|[\u{20000}-\u{3fffd}]/u;
 
-/** Display length the way Google counts ad text: wide characters count 2. */
-export const adTextLength = (text: string): number => {
+/**
+ * Width counted for a {COUNTDOWN(...)} / {GLOBAL_COUNTDOWN(...)} customizer. Google counts
+ * the shown value, not the raw code (~34 characters). The shown value is a short time left
+ * such as "5 days" or "3 hours"; 7 is a fixed estimate of that, so a headline like
+ * "Sale Ends In {COUNTDOWN(...)}" is not refused for its raw code length.
+ */
+export const COUNTDOWN_WIDTH = 7;
+const COUNTDOWN = /\{(?:GLOBAL_)?COUNTDOWN\([^{}]*\)\}/gi;
+/**
+ * {KeyWord:default text}, {LOCATION(City):default text} and {CUSTOMIZER.name:default text},
+ * in any letter case: the default text is counted.
+ */
+const DEFAULT_TEXT =
+  /\{(?:keyword|location\((?:city|state|country)\)|customizer\.[^{}:]{1,80}):([^{}]*)\}/gi;
+
+const plainLength = (text: string): number => {
   let n = 0;
   for (const ch of text) n += WIDE.test(ch) ? 2 : 1;
   return n;
 };
 
+/**
+ * Display length the way Google counts ad text: wide characters count 2, a countdown
+ * counts COUNTDOWN_WIDTH, the other customizers count their default text.
+ */
+export const adTextLength = (text: string): number => {
+  let countdowns = 0;
+  const shown = text
+    .replace(COUNTDOWN, () => {
+      countdowns += 1;
+      return "";
+    })
+    .replace(DEFAULT_TEXT, (_m, fallback: string) => fallback);
+  return plainLength(shown) + countdowns * COUNTDOWN_WIDTH;
+};
+
 /** Trim and join runs of spaces (the only clean-up done to model text). */
 export const tidy = (text: string): string => text.trim().replace(/ {2,}/g, " ");
 
-const plainProblem = (text: string): string | null => {
+const plainProblem = (text: string, opts: { trademark?: boolean } = {}): string | null => {
   if (CONTROL.test(text)) return "has control characters or line breaks";
   if (INVISIBLE.test(text)) return "has invisible or direction-changing characters";
-  if (EMOJI.test(text)) return "has emoji (Google refuses them in ads and keywords)";
+  if (EMOJI.test(opts.trademark ? text.replace(TRADEMARK, "") : text))
+    return "has emoji (Google refuses them in ads and keywords)";
   return null;
 };
 
@@ -71,7 +106,7 @@ export const adTextSchema = (max: number, opts: { allowEmpty?: boolean } = {}) =
       return z.NEVER;
     };
     if (!text) return opts.allowEmpty ? "" : fail("must not be empty");
-    const plain = plainProblem(text);
+    const plain = plainProblem(text, { trademark: true });
     if (plain) return fail(plain);
     const len = adTextLength(text);
     if (len > max) return fail(`is ${len} characters; at most ${max}`);

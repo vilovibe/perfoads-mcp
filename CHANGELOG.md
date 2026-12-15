@@ -2,6 +2,17 @@
 
 All notable changes to this project. Versions follow semver; all packages are released together.
 
+## 0.2.0-alpha.5 (2026-12-15)
+
+0.2.0-alpha.5: search ads with ®, ™, countdowns or {KeyWord:...} can be edited.
+
+### Fixed
+
+- **Editing an ad keeps its own lines as they are.** `update_rsa_text` sends the ad's whole list again and used to check every line, so one older line it did not like blocked every edit of that ad. Now only the lines that are new to the ad are held to Google's limits. Undo puts old lines back the same way.
+- **®, ™ and © are allowed in ad text.** They were taken for emoji. Real emoji are still refused, and keywords still refuse these signs.
+- **Dynamic headlines are counted by what people see.** `{KeyWord:...}`, `{LOCATION(City):...}` and `{CUSTOMIZER.name:...}` count their default text, and a countdown counts as 7 characters, not its whole code.
+- **All problems at once.** A refused edit names up to 5 lines, not only the first.
+
 ## 0.2.0-alpha.4 (2026-12-14)
 
 0.2.0-alpha.4: package description and README match the site (168 checks). No code changes.

@@ -5,7 +5,7 @@
 // existing responsive search ad (the ad keeps its id and history). Ported from PerfoAds
 // executeUpdateAd (text part); no AI rewrite. Google's limits are checked first: 3-15
 // headlines of 30, 2-4 descriptions of 90, paths of 15 (wide characters count 2), pins on
-// valid positions, no duplicate texts. Google reviews an edited ad again: "under review"
+// valid positions, no duplicate texts. Lines the ad already has are kept as they are. Google reviews an edited ad again: "under review"
 // after the edit is expected and does not fail the read-back (only the texts are compared).
 // Undo puts the previous texts, pins and paths back.
 
@@ -14,7 +14,7 @@ import { ChangeError } from "../errors.js";
 import { asObject, asString } from "../json.js";
 import type { ActionType, Planned, ReadCtx, ReadTarget, Touched } from "./actionType.js";
 import { assertId, gaql, idSchema, resourceName } from "./common.js";
-import { adTextSchema } from "./text.js";
+import { adTextSchema, tidy } from "./text.js";
 
 export const HEADLINE_MAX = 30;
 export const DESCRIPTION_MAX = 90;
@@ -57,12 +57,46 @@ export const dupes = (items: readonly { text: string }[]): number =>
     (t, i) => items.findIndex((u) => u.text.toLowerCase() === t.text.toLowerCase()) !== i,
   );
 
+/**
+ * An edit sends the ad's whole list again, kept lines included. Google accepted the kept
+ * lines already, so only the lines that are new to the ad are held to the rules above (in
+ * plan, once the ad is read). Here: a tidy, non-empty text of a sane length.
+ */
+const KEPT_MAX = 500;
+const editText = (max: number) =>
+  z
+    .string()
+    .max(KEPT_MAX)
+    .transform(tidy)
+    .refine((t) => t.length > 0, "must not be empty")
+    .describe(
+      `New lines: at most ${max} characters (wide characters count 2), no emoji. Lines already in the ad: send them unchanged.`,
+    );
+const editHeadline = headline.extend({ text: editText(HEADLINE_MAX) });
+const editDescription = description.extend({ text: editText(DESCRIPTION_MAX) });
+
+/** The lines that are new to the ad and break Google's limits, in plain words. */
+const newTextProblems = (
+  field: string,
+  list: readonly { text: string }[],
+  existing: readonly { text: string }[],
+  max: number,
+): string[] => {
+  const kept = new Set(existing.map((e) => tidy(e.text)));
+  return list.flatMap(({ text }, i) => {
+    if (kept.has(text)) return [];
+    const checked = adTextSchema(max).safeParse(text);
+    return checked.success ? [] : [`${field}.${i}.text: ${checked.error.issues[0]?.message}`];
+  });
+};
+const PROBLEMS_SHOWN = 5;
+
 export const updateRsaTextInput = z
   .object({
     ad_group_id: idSchema,
     ad_id: idSchema,
-    headlines: z.array(headline).min(3).max(15).optional(),
-    descriptions: z.array(description).min(2).max(4).optional(),
+    headlines: z.array(editHeadline).min(3).max(15).optional(),
+    descriptions: z.array(editDescription).min(2).max(4).optional(),
     path1: path.optional().describe('Display path 1 ("" clears it)'),
     path2: path.optional().describe('Display path 2 ("" clears it)'),
   })
@@ -84,12 +118,8 @@ export const updateRsaTextInput = z
     }
   });
 
-/** Undo: the texts the ad had (Google accepted them then); only Google's lengths checked. */
-const looseText = (max: number) =>
-  z
-    .string()
-    .min(1)
-    .max(max * 2);
+/** Undo: the texts the ad had (Google accepted them then), so no limits beyond a sane length. */
+const looseText = z.string().min(1).max(KEPT_MAX);
 const updateRsaUndoInput = z
   .object({
     ad_group_id: idSchema,
@@ -98,7 +128,7 @@ const updateRsaUndoInput = z
       .array(
         z
           .object({
-            text: looseText(HEADLINE_MAX),
+            text: looseText,
             pin: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
           })
           .strict(),
@@ -110,7 +140,7 @@ const updateRsaUndoInput = z
       .array(
         z
           .object({
-            text: looseText(DESCRIPTION_MAX),
+            text: looseText,
             pin: z.union([z.literal(1), z.literal(2)]).optional(),
           })
           .strict(),
@@ -228,6 +258,23 @@ export const updateRsaText: ActionType<UpdateRsaTextInput> = {
         "not_allowed",
         `Ad ${input.ad_id} is not a responsive search ad (${ad.type ?? "unknown type"}).`,
       );
+    }
+    // An undo puts back lines the ad had before (the engine checks they match the stored ones).
+    if (!ctx.undoOf) {
+      const problems = [
+        ...newTextProblems("headlines", input.headlines ?? [], ad.headlines, HEADLINE_MAX),
+        ...newTextProblems(
+          "descriptions",
+          input.descriptions ?? [],
+          ad.descriptions,
+          DESCRIPTION_MAX,
+        ),
+      ];
+      if (problems.length > 0)
+        throw new ChangeError(
+          "invalid_input",
+          `The update_rsa_text input is not valid: ${problems.slice(0, PROBLEMS_SHOWN).join("; ")}.`,
+        );
     }
     const after = {
       headlines: input.headlines ?? ad.headlines,

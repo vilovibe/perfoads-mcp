@@ -1019,6 +1019,63 @@ describe("update_rsa_text", () => {
     path1: "red",
   };
 
+  /** An ad whose own lines break today's rules: Google accepted them once. */
+  const ODD = "{=IF(device=mobile,Order now on your phone today):Order online today}"; // over 60 raw
+  const CHECK = "Top \u2714 rated shoes";
+  const oddAd = () => {
+    const w = world6();
+    const ad = must(w.more.ads.find((x) => x.adId === "555"));
+    ad.headlines = [{ text: ODD }, { text: CHECK }, { text: "Red  Gore-Tex\u00ae shoes" }];
+    rig = makeRig({ world: w });
+    return ad;
+  };
+  const edit = (headlines: string[]) => ({
+    ad_group_id: "444",
+    ad_id: "555",
+    headlines: headlines.map((text) => ({ text })),
+  });
+  const textsOf = (ad: { headlines: { text: string }[] }) => ad.headlines.map((h) => h.text);
+
+  it("lines the ad already has are kept as they are; only new lines are held to the limits", async () => {
+    const ad = oddAd();
+    const kept = textsOf(ad);
+    const propose = (headlines: string[]) =>
+      must(rig).engine.propose(req("update_rsa_text", edit(headlines)));
+    expect((await propose([...kept, "New winter shoes"])).status).toBe("proposed");
+    // the same kinds of line, but new to the ad: all of them refused and named in one go
+    const e = await errOf(propose([...kept, `${ODD}!`, "New \u2714 shoes"]));
+    expect(e.code).toBe("invalid_input");
+    expect(e.message).toMatch(/headlines\.3\.text: is \d+ characters; at most 30/);
+    expect(e.message).toContain("headlines.4.text: has emoji");
+    expect((await errOf(propose([...kept, "   "]))).message).toContain("empty");
+    // other capitals are another line
+    const shouted = kept.map((t) => (t === CHECK ? t.toUpperCase() : t));
+    expect((await errOf(propose(shouted))).message).toContain("headlines.1.text: has emoji");
+  });
+
+  it.each([CHECK, ODD])("undo puts back an old line that breaks the rules: %s", async (gone) => {
+    const ad = oddAd();
+    const before = textsOf(ad);
+    const v = await proposeApply(
+      must(rig),
+      "update_rsa_text",
+      edit(before.map((t) => (t === gone ? "Plain new line" : t))),
+    );
+    expect(v.status).toBe("verified");
+    expect(textsOf(ad)).not.toContain(gone);
+    expect((await undo(must(rig), v.id)).status).toBe("verified");
+    expect(textsOf(ad)).toEqual(before);
+  });
+
+  it("an edit that keeps a long old line can be undone", async () => {
+    const ad = oddAd();
+    const before = textsOf(ad);
+    const v = await proposeApply(must(rig), "update_rsa_text", edit([...before, "Winter shoes"]));
+    expect(v.status).toBe("verified");
+    expect((await undo(must(rig), v.id)).status).toBe("verified");
+    expect(ad.headlines).toHaveLength(3);
+  });
+
   it("Google's limits: 30/90/15 (wide characters count 2), 3-15 headlines, 2-4 descriptions, pins, emoji, duplicates", async () => {
     rig = makeRig({ world: world6() });
     const bad = async (over: Record<string, unknown>) =>
