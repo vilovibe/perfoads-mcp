@@ -101,7 +101,7 @@ describe("AS02 brand campaign on a value or CPA target", () => {
     expect((shop("portfolio") as { reason: string }).reason).toMatch(/Brand shopping/);
     expect(shop(null)).toMatchObject({ state: "not_checkable" });
     expect(findingsOf(shop("standard"))).toHaveLength(1);
-    expect(findingsOf(shop("standard"))[0]!.facts).not.toHaveProperty("fix");
+    expect(findingsOf(shop("standard"))[0]?.facts).not.toHaveProperty("fix");
   });
   it("M10: shared strategy cap set = none; no cap = fires; cap unread = not judged", () => {
     const shared = (cap: number | null | undefined, type = "TARGET_ROAS") =>
@@ -141,7 +141,7 @@ describe("AS02 brand campaign on a value or CPA target", () => {
     expect(shared(0.9)).toMatchObject({ state: "none_found" });
     const f = findingsOf(shared(0));
     expect(f).toHaveLength(1);
-    expect(f[0]!.facts).toMatchObject({
+    expect(f[0]?.facts).toMatchObject({
       portfolio_strategy_id: "901",
       portfolio_campaign_count: 1,
     });
@@ -156,8 +156,8 @@ describe("AS02 brand campaign on a value or CPA target", () => {
         account({}, [{ id: "12", name: "Brand search", strategy: "TARGET_CPA", targetCpa: 5 }]),
       ),
     );
-    expect(f[0]!.facts).toMatchObject({ strategy: "TARGET_CPA", campaign_type: "SEARCH" });
-    expect(f[0]!.facts).not.toHaveProperty("fix");
+    expect(f[0]?.facts).toMatchObject({ strategy: "TARGET_CPA", campaign_type: "SEARCH" });
+    expect(f[0]?.facts).not.toHaveProperty("fix");
   });
 });
 

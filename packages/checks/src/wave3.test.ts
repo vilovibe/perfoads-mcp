@@ -2134,4 +2134,3 @@ describe("wave 3 settings", () => {
     expect(runChecks(input).warnings.filter((w) => w.startsWith("settings"))).toEqual([]);
   });
 });
-

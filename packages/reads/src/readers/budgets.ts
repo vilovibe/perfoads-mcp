@@ -63,7 +63,9 @@ export const StrategySchema = z.object({
   maxCpc: z
     .string()
     .nullable()
-    .describe('Highest cost per click the strategy may bid; "0" = no cap; null = this type has no cap'),
+    .describe(
+      'Highest cost per click the strategy may bid; "0" = no cap; null = this type has no cap',
+    ),
   campaignIds: z.array(z.string()).describe("First 20 campaigns on this strategy"),
 });
 export type Strategy = z.infer<typeof StrategySchema>;

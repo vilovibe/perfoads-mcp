@@ -1150,13 +1150,18 @@ describe("account overview", () => {
 describe("strategyMaxCpc (M10 fix round)", () => {
   const at = (o: Record<string, unknown>) => (path: string) =>
     path.split(".").reduce<unknown>((v, k) => (v as Record<string, unknown> | undefined)?.[k], o);
-  it("reads the cap from the strategy's own type; none = \"0\"; a type with no cap = null", () => {
-    expect(strategyMaxCpc("TARGET_ROAS", at({ targetRoas: { cpcBidCeilingMicros: "1500000" } }))).toBe("1.5");
+  it('reads the cap from the strategy\'s own type; none = "0"; a type with no cap = null', () => {
+    expect(
+      strategyMaxCpc("TARGET_ROAS", at({ targetRoas: { cpcBidCeilingMicros: "1500000" } })),
+    ).toBe("1.5");
     expect(strategyMaxCpc("TARGET_ROAS", at({ targetRoas: {} }))).toBe("0");
     expect(
       strategyMaxCpc(
         "MAXIMIZE_CONVERSION_VALUE",
-        at({ maximizeConversionValue: { cpcBidCeilingMicros: "900000" }, targetRoas: { cpcBidCeilingMicros: "1" } }),
+        at({
+          maximizeConversionValue: { cpcBidCeilingMicros: "900000" },
+          targetRoas: { cpcBidCeilingMicros: "1" },
+        }),
       ),
     ).toBe("0.9");
     expect(strategyMaxCpc("MANUAL_CPC", at({}))).toBeNull();
