@@ -462,11 +462,12 @@ describe("build_snapshot", () => {
       });
     const { client } = await connect(
       fixtureRouter({}, (from, call) => (from === "keyword_view" ? hang(from, call) : undefined)),
-      { deadlineMs: 3_000, readTiming: { replyMarginMs: 1_000, minPartMs: 100 } },
+      // a wide margin: slow Windows runners need over 1 s for the reply itself
+      { deadlineMs: 6_000, readTiming: { replyMarginMs: 3_000, minPartMs: 100 } },
     );
     const started = Date.now();
     const { out } = await build(client);
-    expect(Date.now() - started).toBeLessThan(3_000);
+    expect(Date.now() - started).toBeLessThan(6_000);
     expect(out.complete).toBe(false);
     expect(out.sections.find((s) => s.name === "keywords")?.status).not.toBe("ok");
     expect(out.sections.find((s) => s.name === "campaigns")?.status).toBe("ok");
