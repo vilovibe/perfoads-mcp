@@ -1,4 +1,4 @@
-# Using PerfoAds MCP
+# Using PerfoAtlas MCP
 
 You never call the tools yourself. You talk to your AI app (Claude, ChatGPT, Cursor) in plain words, and it picks the tools. This page shows what you can ask, and what happens next.
 
@@ -15,7 +15,7 @@ Not set up yet? Do [Setup](SETUP.md) first, then come back.
 
 Say:
 
-- "Check my PerfoAds setup."
+- "Check my PerfoAtlas setup."
 - "Which Google Ads accounts can you see?"
 
 The first runs `doctor`: it tests the sign-in, the access level and the policy file, and says what to fix. The second lists every account, including those under manager accounts.
@@ -120,7 +120,7 @@ Set `kill_switch: true` in `policy.yaml`. From the next check on, every change i
 
 ## When something fails
 
-- Say "check my PerfoAds setup" first. `doctor` names the problem and the fix.
+- Say "check my PerfoAtlas setup" first. `doctor` names the problem and the fix.
 - "Not approved for production": your Google Cloud project only has Test access, which reaches test accounts only. Apply for Explorer access ([Setup, step 6](SETUP.md#6-apply-for-explorer-access)).
 - Out of daily requests: Google limits requests per day by access level. On Explorer that is 2,880 a day for live accounts and 15,000 for test accounts. The allowance refills within a day. The limit belongs to your own Google Cloud project, so nobody else uses it up. Hitting it often? Apply for Basic (15,000 a day on live accounts) ([Setup, step 6](SETUP.md#6-apply-for-explorer-access)).
 - Everything else: [open an issue](https://github.com/vilovibe/perfoads-mcp/issues).

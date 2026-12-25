@@ -1,12 +1,12 @@
 {
   "name": "perfoads",
-  "displayName": "PerfoAds",
+  "displayName": "PerfoAtlas",
   "version": "0.2.0-alpha.5",
-  "description": "PerfoAds MCP: let Claude check your Google Ads accounts (168 checks) and change them only after you approve, within spend limits, with undo. Self-hosted; works with Google Ads.",
+  "description": "PerfoAtlas MCP: let Claude check your Google Ads accounts (168 checks) and change them only after you approve, within spend limits, with undo. Self-hosted; works with Google Ads.",
   "author": {
-    "name": "PerfoAds (Paweł Wilk)",
-    "email": "contact@perfoads.ai",
-    "url": "https://perfoads.ai/mcp?utm_source=claude-directory"
+    "name": "PerfoAtlas (Paweł Wilk)",
+    "email": "contact@perfoatlas.com",
+    "url": "https://perfoatlas.com/mcp?utm_source=claude-directory"
   },
   "homepage": "https://github.com/vilovibe/perfoads-mcp#readme",
   "repository": "https://github.com/vilovibe/perfoads-mcp",
@@ -14,8 +14,8 @@
   "keywords": ["google-ads", "ppc", "advertising", "audit", "mcp", "self-hosted"],
   "documentationUrl": "https://github.com/vilovibe/perfoads-mcp#readme",
   "supportUrl": "https://github.com/vilovibe/perfoads-mcp/issues",
-  "privacyPolicyUrl": "https://perfoads.ai/privacypolicy",
-  "termsOfServiceUrl": "https://perfoads.ai/termsofservice",
+  "privacyPolicyUrl": "https://perfoatlas.com/privacypolicy",
+  "termsOfServiceUrl": "https://perfoatlas.com/termsofservice",
   "mcpServers": {
     "perfoads-mcp": {
       "command": "npx",

@@ -1,18 +1,20 @@
-<img src="claude-plugin/.claude-plugin/icon.png" alt="PerfoAds MCP" width="96" height="96">
+<img src="claude-plugin/.claude-plugin/icon.png" alt="PerfoAtlas MCP" width="96" height="96">
 
-# PerfoAds MCP
+# PerfoAtlas MCP
 
 [![MCP Badge](https://lobehub.com/badge/mcp/vilovibe-perfoads-mcp)](https://lobehub.com/mcp/vilovibe-perfoads-mcp)
 
 A self-hosted MCP server that works with Google Ads. It lets an AI assistant (Claude Desktop, Claude Code, Cursor and other MCP apps) **read** your Google Ads accounts, run **168 deterministic account checks**, and **change things only with your approval and within limits you set** in a policy file.
 
-PerfoAds MCP works with Google Ads. It is not made, endorsed or supported by Google (not a Google product). It works with the Google Ads API through **your own** Google Cloud project and your own sign-in; nothing goes through anyone else's servers.
+PerfoAtlas MCP works with Google Ads. It is not made, endorsed or supported by Google (not a Google product). It works with the Google Ads API through **your own** Google Cloud project and your own sign-in; nothing goes through anyone else's servers.
+
+**New name:** PerfoAds is now PerfoAtlas (December 2026). The package and the command are still called `perfoads-mcp`, and the installed version still shows the old name until the next release. Nothing to change on your side.
 
 Package and CLI: `perfoads-mcp`. License: Apache-2.0. Status: early alpha. On npm: [`perfoads-mcp`](https://www.npmjs.com/package/perfoads-mcp) (`0.2.0-alpha.5`).
 
 ## Work with Paweł
 
-The checks say what is wrong: the evidence, how serious it is and the real spend behind it. They do not say how to fix it. Want fixes, not just findings? The PerfoAds app adds fix plans and daily alerts: https://perfoads.ai
+The checks say what is wrong: the evidence, how serious it is and the real spend behind it. They do not say how to fix it. Want fixes, not just findings? The PerfoAtlas app adds fix plans and daily alerts: https://perfoatlas.com
 
 ## The safety promise
 
@@ -168,11 +170,11 @@ Use `npx perfoads-mcp@<version> <command>` (or the command `init` printed) if it
 
 ## Privacy Policy
 
-PerfoAds MCP runs on your computer. Your Google Ads data goes only between your computer and Google; nothing is sent to PerfoAds, and there is no telemetry. What is stored locally, for how long, and how to delete it: [What is stored, and how to delete it](#what-is-stored-and-how-to-delete-it). Full policy: https://perfoads.ai/privacypolicy
+PerfoAtlas MCP runs on your computer. Your Google Ads data goes only between your computer and Google; nothing is sent to PerfoAtlas, and there is no telemetry. What is stored locally, for how long, and how to delete it: [What is stored, and how to delete it](#what-is-stored-and-how-to-delete-it). Full policy: https://perfoatlas.com/privacypolicy
 
-Terms of service: https://perfoads.ai/termsofservice (the PerfoAds MCP section: free, as is, no warranty, Apache-2.0, your own Google account and costs, you approve every change).
+Terms of service: https://perfoatlas.com/termsofservice (the PerfoAtlas MCP section: free, as is, no warranty, Apache-2.0, your own Google account and costs, you approve every change).
 
-Contact: contact@perfoads.ai for privacy and security questions (security reports: see [SECURITY.md](SECURITY.md)). Bugs and support: https://github.com/vilovibe/perfoads-mcp/issues
+Contact: contact@perfoatlas.com for privacy and security questions (security reports: see [SECURITY.md](SECURITY.md)). Bugs and support: https://github.com/vilovibe/perfoads-mcp/issues
 
 ## Docs
 

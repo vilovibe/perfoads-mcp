@@ -1,14 +1,14 @@
-# PerfoAds
+# PerfoAtlas
 
-PerfoAds MCP lets Claude read your Google Ads accounts, run 168 deterministic account checks that say what is wrong (with the evidence and the money at stake), and make changes only after you approve each one on a local page, within spend limits you set, with undo.
+PerfoAtlas MCP lets Claude read your Google Ads accounts, run 168 deterministic account checks that say what is wrong (with the evidence and the money at stake), and make changes only after you approve each one on a local page, within spend limits you set, with undo.
 
-PerfoAds MCP works with Google Ads. It is not made, endorsed or supported by Google. Google Ads is a trademark of Google LLC.
+PerfoAtlas MCP works with Google Ads. It is not made, endorsed or supported by Google. Google Ads is a trademark of Google LLC.
 
 ## What this plugin runs
 
 The plugin adds one local MCP server. Claude Code starts it with `npx -y perfoads-mcp@0.2.0-alpha.5 serve`: npx downloads that exact version of the open-source `perfoads-mcp` package from npm and runs it on your computer. Source: https://github.com/vilovibe/perfoads-mcp.
 
-The server talks only to Google: the Google Ads API with your own Google Cloud project and your own Google sign-in, and Google's sign-in service. It sends nothing to PerfoAds and has no telemetry. No hooks, no scripts, no skills.
+The server talks only to Google: the Google Ads API with your own Google Cloud project and your own Google sign-in, and Google's sign-in service. It sends nothing to PerfoAtlas and has no telemetry. No hooks, no scripts, no skills.
 
 ## Before you install
 
@@ -34,18 +34,18 @@ Claude proposes a change; nothing is applied until you approve it with the code 
 
 ## Privacy Policy
 
-Everything runs on your computer. Your Google Ads data moves only between your computer and Google; PerfoAds never receives it. Stored locally: your encrypted sign-in, the accounts list, proposed and applied changes, an audit log (kept 180 days by default) and account snapshots (kept 24 hours). Delete it all with `npx perfoads-mcp@0.2.0-alpha.5 reset` and by deleting the settings folder. Full policy: https://perfoads.ai/privacypolicy
+Everything runs on your computer. Your Google Ads data moves only between your computer and Google; PerfoAtlas never receives it. Stored locally: your encrypted sign-in, the accounts list, proposed and applied changes, an audit log (kept 180 days by default) and account snapshots (kept 24 hours). Delete it all with `npx perfoads-mcp@0.2.0-alpha.5 reset` and by deleting the settings folder. Full policy: https://perfoatlas.com/privacypolicy
 
-Terms of service: https://perfoads.ai/termsofservice
+Terms of service: https://perfoatlas.com/termsofservice
 
 ## Support
 
 Questions and bugs: https://github.com/vilovibe/perfoads-mcp/issues
 
-Privacy and security contact: contact@perfoads.ai
+Privacy and security contact: contact@perfoatlas.com
 
 ## Licence
 
 Apache-2.0 (see LICENSE).
 
-Built by PerfoAds. The PerfoAds app adds fix plans and daily alerts: https://perfoads.ai
+Built by PerfoAtlas. The PerfoAtlas app adds fix plans and daily alerts: https://perfoatlas.com

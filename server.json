@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.perfoads/mcp",
-  "title": "PerfoAds MCP",
+  "title": "PerfoAtlas MCP",
   "description": "Checks your Google Ads accounts (168 checks) and changes them only after you approve. Self-hosted.",
-  "websiteUrl": "https://perfoads.ai/mcp?utm_source=mcp-registry",
+  "websiteUrl": "https://perfoatlas.com/mcp?utm_source=mcp-registry",
   "repository": {
     "url": "https://github.com/vilovibe/perfoads-mcp",
     "source": "github"
@@ -40,8 +40,8 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "privacyPolicyUrl": "https://perfoads.ai/privacypolicy",
-      "termsOfServiceUrl": "https://perfoads.ai/termsofservice"
+      "privacyPolicyUrl": "https://perfoatlas.com/privacypolicy",
+      "termsOfServiceUrl": "https://perfoatlas.com/termsofservice"
     }
   }
 }

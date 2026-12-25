@@ -22,7 +22,7 @@ APIs & Services > Library > search "Google Ads API" > **Enable**.
 Google Auth Platform (APIs & Services > OAuth consent screen):
 
 1. User type **External** is fine (Internal only exists for Google Workspace organisations).
-2. App name: anything you recognise, e.g. "My PerfoAds MCP". Add your email as support and developer contact.
+2. App name: anything you recognise, e.g. "My PerfoAtlas MCP". Add your email as support and developer contact.
 3. Scopes: you don't have to add any here; the server asks for the Google Ads scope (`https://www.googleapis.com/auth/adwords`) at sign-in.
 4. Audience / test users: while the app is in **Testing**, add the Google account you will sign in with as a test user.
 
@@ -50,7 +50,7 @@ Access levels, as Google defines them:
 
 Google counts operations on test accounts and on live accounts separately, and so does the server. An account counts as live until the server has seen Google say it is a test account (`customer.test_account`, read when it lists your accounts).
 
-**The limit is yours alone.** It belongs to your own Google Cloud project, so other PerfoAds MCP users never use up your share, and you never use up theirs.
+**The limit is yours alone.** It belongs to your own Google Cloud project, so other PerfoAtlas MCP users never use up your share, and you never use up theirs.
 
 **How far 2,880 goes.** Everyday questions about one account use a few hundred requests a day. Heavy days use far more: a product-by-product review of a big Shopping or Performance Max account over several months can use 2,000+ requests on its own. If you hit the limit, the server stops reading and says when it refills (within a day). If you hit it often, get **Basic**: in Google Cloud Console, first complete brand verification for your project (Google Auth Platform > Branding: app name, logo, home page, privacy page), then on the Google Ads API Overview page click **Apply for access** under Basic.
 
